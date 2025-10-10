@@ -2,7 +2,7 @@ name: todo_app
 description: Todo App - Advanced task management with notifications and document import.
 publish_to: "none"
 
-version: 1.8.2+2
+version: 1.8.3+3
 
 environment:
   sdk: ^3.9.2

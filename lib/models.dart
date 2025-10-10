@@ -51,7 +51,10 @@ class Subtask {
   @HiveField(1)
   bool isCompleted;
 
-  Subtask(this.title, {this.isCompleted = false});
+  @HiveField(2)
+  DateTime? completedAt;
+
+  Subtask(this.title, {this.isCompleted = false, this.completedAt});
 }
 
 /// Attachment model

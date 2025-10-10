@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:hive_flutter/hive_flutter.dart';
@@ -5,6 +6,7 @@ import 'package:todo_app/models.dart';
 import 'package:todo_app/screens/task_form_screen.dart';
 import 'package:todo_app/widgets/task_tile.dart';
 import 'package:todo_app/services/notification_service.dart';
+import 'package:intl/intl.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -20,11 +22,20 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   Set<Status> _selectedStatuses = {};
   late AnimationController _fadeController;
   late Animation<double> _fadeAnimation;
+  late Timer _timer;
+  String _currentTime = '';
+  String _currentDate = '';
+  String _currentDay = '';
 
   @override
   void initState() {
     super.initState();
     _updateFilteredTasks();
+    _updateDateTime();
+    // Update time every second
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      _updateDateTime();
+    });
     _fadeController = AnimationController(
       duration: const Duration(milliseconds: 300),
       vsync: this,
@@ -39,8 +50,18 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     _fadeController.forward();
   }
 
+  void _updateDateTime() {
+    final now = DateTime.now();
+    setState(() {
+      _currentTime = DateFormat('hh:mm:ss a').format(now);
+      _currentDate = DateFormat('MMM dd, yyyy').format(now);
+      _currentDay = DateFormat('EEEE').format(now);
+    });
+  }
+
   @override
   void dispose() {
+    _timer.cancel();
     _fadeController.dispose();
     super.dispose();
   }
@@ -453,6 +474,94 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
 
               return Column(
                 children: [
+                  // Current Date/Time Display
+                  Container(
+                    margin: const EdgeInsets.fromLTRB(20, 16, 20, 8),
+                    padding: const EdgeInsets.all(20),
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          Colors.white.withOpacity(0.25),
+                          Colors.white.withOpacity(0.15),
+                        ],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
+                      borderRadius: BorderRadius.circular(20),
+                      border: Border.all(
+                        color: Colors.white.withOpacity(0.4),
+                        width: 1.5,
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.1),
+                          blurRadius: 10,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      children: [
+                        // Clock Icon
+                        Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(0.3),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Icon(
+                            Icons.access_time,
+                            color: Colors.white,
+                            size: 28,
+                          ),
+                        ),
+                        const SizedBox(width: 16),
+                        // Date/Time Info
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                _currentDay,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.white,
+                                  letterSpacing: 0.5,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                _currentDate,
+                                style: TextStyle(
+                                  fontSize: 14,
+                                  color: Colors.white.withOpacity(0.9),
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        // Current Time
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(0.3),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Text(
+                            _currentTime,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                              letterSpacing: 1,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
                   // Header section
                   Container(
                     padding: const EdgeInsets.all(24),

@@ -13,7 +13,7 @@ void main() async {
   await Hive.initFlutter('hive_data');
   
   // Database version - increment this when schema changes
-  const int databaseVersion = 5; // Incremented after removing deadline alert fields
+  const int databaseVersion = 6; // Incremented after adding completedAt field to Subtask
   
   // Initialize notification service
   await NotificationService().initialize();

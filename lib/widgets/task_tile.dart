@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:todo_app/models.dart';
+import 'package:intl/intl.dart';
 
 class TaskTile extends StatefulWidget {
   final Task task;
@@ -91,6 +92,12 @@ class _TaskTileState extends State<TaskTile> {
   void _toggleSubtask(int index) {
      setState(() {
       widget.task.subtasks[index].isCompleted = !widget.task.subtasks[index].isCompleted;
+      // Set completion time when marking as completed
+      if (widget.task.subtasks[index].isCompleted) {
+        widget.task.subtasks[index].completedAt = DateTime.now();
+      } else {
+        widget.task.subtasks[index].completedAt = null;
+      }
       _updateTaskStatus();
     });
   }
@@ -587,23 +594,51 @@ class _TaskTileState extends State<TaskTile> {
                                 : Colors.grey[200]!,
                           ),
                         ),
-                        child: CheckboxListTile(
-                          dense: true,
-                          contentPadding: EdgeInsets.zero,
-                          title: Text(
-                            subtask.title,
-                            style: TextStyle(
-                              fontSize: 13,
-                              decoration: subtask.isCompleted ? TextDecoration.lineThrough : null,
-                              color: subtask.isCompleted ? Colors.grey[600] : Colors.grey[800],
-                              fontWeight: FontWeight.w500,
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            CheckboxListTile(
+                              dense: true,
+                              contentPadding: EdgeInsets.zero,
+                              title: Text(
+                                subtask.title,
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  decoration: subtask.isCompleted ? TextDecoration.lineThrough : null,
+                                  color: subtask.isCompleted ? Colors.grey[600] : Colors.grey[800],
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              value: subtask.isCompleted,
+                              onChanged: (val) => _toggleSubtask(index),
+                              controlAffinity: ListTileControlAffinity.leading,
+                              activeColor: Colors.green,
+                              checkColor: Colors.white,
                             ),
-                          ),
-                          value: subtask.isCompleted,
-                          onChanged: (val) => _toggleSubtask(index),
-                          controlAffinity: ListTileControlAffinity.leading,
-                          activeColor: Colors.green,
-                          checkColor: Colors.white,
+                            // Show completion timestamp if completed
+                            if (subtask.isCompleted && subtask.completedAt != null)
+                              Padding(
+                                padding: const EdgeInsets.only(left: 40, top: 4),
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.check_circle,
+                                      size: 12,
+                                      color: Colors.green[600],
+                                    ),
+                                    const SizedBox(width: 4),
+                                    Text(
+                                      'Completed: ${DateFormat('MMM dd, yyyy • hh:mm a').format(subtask.completedAt!)}',
+                                      style: TextStyle(
+                                        fontSize: 11,
+                                        color: Colors.green[700],
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                          ],
                         ),
                       );
                     }).toList(),

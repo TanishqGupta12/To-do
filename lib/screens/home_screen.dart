@@ -225,114 +225,6 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               },
             ),
           ),
-          // Productivity Stats
-          Container(
-            margin: const EdgeInsets.only(right: 8),
-            decoration: BoxDecoration(
-              color: _isDarkMode 
-                  ? Colors.white.withOpacity(0.1)
-                  : Colors.black.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: _isDarkMode 
-                    ? Colors.white.withOpacity(0.2)
-                    : Colors.black.withOpacity(0.2),
-                width: 1,
-              ),
-            ),
-            child: IconButton(
-              icon: Icon(
-                Icons.analytics,
-                color: _isDarkMode ? Colors.white : Colors.black87,
-              ),
-              onPressed: () {
-                _showProductivityAnalytics();
-              },
-            ),
-          ),
-          Container(
-            margin: const EdgeInsets.only(right: 16),
-            decoration: BoxDecoration(
-              color: _isDarkMode 
-                  ? Colors.white.withOpacity(0.1)
-                  : Colors.black.withOpacity(0.1),
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: _isDarkMode 
-                    ? Colors.white.withOpacity(0.2)
-                    : Colors.black.withOpacity(0.2),
-                width: 1,
-              ),
-            ),
-            child: IconButton(
-              icon: Icon(
-                Icons.info_outline,
-                color: _isDarkMode ? Colors.white : Colors.black87,
-              ),
-              onPressed: () {
-                showDialog(
-                  context: context,
-                  builder: (context) => AlertDialog(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    title: const Text('About'),
-                    content: SingleChildScrollView(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          const Text(
-                            'Advanced Todo App\n',
-                            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                          ),
-                          const Text(
-                            '📱 Basic Features:',
-                            style: TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          const Text('🗑️ DELETE: Swipe left on any task to reveal delete button\n✏️ EDIT: Swipe left on any task to reveal edit button\n➕ ADD: Tap the "Add Task" button to create new tasks\n\n💡 Tip: Complete subtasks to automatically update task status!\n'),
-                          const Text(
-                            '📄 Document Import:',
-                            style: TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          const Text('📁 Upload .txt files to import workout plans or task lists\n\n'),
-                          Container(
-                            padding: const EdgeInsets.all(12),
-                            decoration: BoxDecoration(
-                              color: Colors.blue[50],
-                              borderRadius: BorderRadius.circular(8),
-                              border: Border.all(color: Colors.blue[200]!),
-                            ),
-                            child: const Text(
-                              'Required Format:\n'
-                              'Task:Day 1 – Push Strength + Core\n'
-                              'sub-task:Warm-up: 5 min treadmill\n'
-                              'sub-task:Bench Press – 4×8–10\n\n'
-                              'Rules:\n'
-                              '• Main tasks start with "Task:"\n'
-                              '• Subtasks start with "sub-task:"\n'
-                              '• Save as .txt file before importing',
-                              style: TextStyle(
-                                fontFamily: 'monospace',
-                                fontSize: 12,
-                                color: Colors.blue,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    actions: [
-                      TextButton(
-                        onPressed: () => Navigator.pop(context),
-                        child: const Text('OK'),
-                      ),
-                    ],
-                  ),
-                );
-              },
-            ),
-          ),
         ],
       ),
       body: Container(
@@ -711,7 +603,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                       ),
                     ),
                   ),
-                ],
+                        ],
               );
             },
           ),
@@ -813,6 +705,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
       ],
     );
   }
+
 
   void _showAdvancedFilterDialog() {
     showDialog(
